@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Home Science – Nutrition & The Balanced Diet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #fdf8f0;
+    --warm-white: #fffcf5;
+    --green: #4a7c59;
+    --green-light: #7ab893;
+    --green-pale: #e8f5ee;
+    --terra: #c45c2e;
+    --terra-light: #f0a87e;
+    --terra-pale: #fdf0e8;
+    --amber: #e8a23a;
+    --amber-pale: #fdf5e0;
+    --ink: #2c2416;
+    --ink-mid: #5a4a38;
+    --ink-light: #8a7a68;
+    --shadow: 0 4px 24px rgba(44,36,22,0.10);
+    --shadow-lg: 0 8px 40px rgba(44,36,22,0.14);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ──── NAV ──── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,248,240,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(74,124,89,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--green);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-brand span { font-size: 1.4rem; }
+  .nav-tabs {
+    display: flex; gap: 4px;
+  }
+  .nav-tab {
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    border: none; background: transparent; color: var(--ink-mid);
+    transition: all 0.25s;
+  }
+  .nav-tab:hover { background: var(--green-pale); color: var(--green); }
+  .nav-tab.active { background: var(--green); color: white; }
+  .nav-progress {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; color: var(--ink-light); font-weight: 600;
+  }
+  .progress-dots { display: flex; gap: 5px; }
+  .progress-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ddd; transition: background 0.3s;
+  }
+  .progress-dot.done { background: var(--green); }
+  .progress-dot.active { background: var(--amber); width: 20px; border-radius: 4px; }
+
+  /* ──── SECTIONS ──── */
+  section {
+    display: none; padding-top: 80px; min-height: 100vh;
+    animation: fadeIn 0.4s ease;
+  }
+  section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ──── HERO ──── */
+  .hero {
+    background: linear-gradient(135deg, #2d5a3d 0%, #4a7c59 50%, #6a9e7a 100%);
+    padding: 80px 32px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: white; line-height: 1.2; margin-bottom: 16px;
+  }
+  .hero h1 em { color: #a8d5b5; font-style: italic; }
+  .hero-sub {
+    color: rgba(255,255,255,0.8); font-size: 1rem; max-width: 560px; margin: 0 auto 32px;
+  }
+  .hero-meta {
+    display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+    font-size: 0.82rem; color: rgba(255,255,255,0.75);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-emojis {
+    position: absolute; top: 20px; left: 30px; font-size: 2.5rem; opacity: 0.12;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-emojis2 {
+    position: absolute; bottom: 20px; right: 30px; font-size: 2rem; opacity: 0.12;
+    animation: float 5s ease-in-out infinite reverse;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  /* ──── OBJECTIVES CARD ──── */
+  .objectives {
+    background: var(--warm-white);
+    border: 1px solid rgba(74,124,89,0.15);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin: 32px 0;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .objectives::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: linear-gradient(to bottom, var(--green), var(--green-light));
+  }
+  .objectives h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--green); margin-bottom: 14px;
+    padding-left: 8px;
+  }
+  .obj-list { list-style: none; padding-left: 8px; }
+  .obj-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.92rem; color: var(--ink-mid); padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .obj-list li:last-child { border-bottom: none; }
+  .obj-icon { width: 22px; height: 22px; border-radius: 50%; background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; margin-top: 2px; }
+
+  /* ──── SECTION HEADER ──── */
+  .sec-header { margin-bottom: 28px; }
+  .sec-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--terra); margin-bottom: 6px;
+  }
+  .sec-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; color: var(--ink); line-height: 1.2;
+  }
+  .sec-header p { color: var(--ink-mid); margin-top: 8px; font-size: 0.95rem; line-height: 1.6; }
+
+  /* ──── FOOD GROUPS GRID ──── */
+  .food-groups-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+    margin: 28px 0;
+  }
+  .food-card {
+    background: var(--warm-white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    position: relative; overflow: hidden;
+  }
+  .food-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  }
+  .food-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .food-card.selected { border-color: var(--green); background: var(--green-pale); }
+  .food-card .emoji { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+  .food-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .food-card p { font-size: 0.8rem; color: var(--ink-light); line-height: 1.5; }
+  .food-card .examples {
+    margin-top: 10px; font-size: 0.75rem; color: var(--green);
+    font-weight: 700; display: none;
+  }
+  .food-card.selected .examples { display: block; }
+  .food-detail-panel {
+    background: var(--green-pale);
+    border: 1px solid rgba(74,124,89,0.2);
+    border-radius: var(--radius);
+    padding: 24px; margin-top: 4px;
+    display: none; animation: fadeIn 0.3s ease;
+  }
+  .food-detail-panel.visible { display: block; }
+  .food-detail-panel h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green); margin-bottom: 10px;
+  }
+  .food-detail-panel p { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.6; }
+
+  /* ──── PLATE DIAGRAM ──── */
+  .plate-wrapper {
+    background: var(--warm-white); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; text-align: center;
+    margin: 24px 0;
+  }
+  .plate-wrapper svg { max-width: 380px; width: 100%; cursor: pointer; }
+  .plate-legend {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 0.82rem; font-weight: 600; color: var(--ink-mid);
+    background: white; padding: 5px 12px; border-radius: 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .plate-tip {
+    margin-top: 14px; font-size: 0.82rem; color: var(--ink-light); font-style: italic;
+  }
+
+  /* ──── VIDEO PLACEHOLDER ──── */
+  .video-card {
+    background: var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    margin: 24px 0;
+    position: relative;
+  }
+  .video-thumb {
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #1a2e1f 0%, #2d5a3d 60%, #4a7c59 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; cursor: pointer;
+  }
+  .video-thumb::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23ffffff08'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .play-btn {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 16px;
+  }
+  .play-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.05); }
+  .video-thumb h3 {
+    font-family: 'Playfair Display', serif;
+    color: white; font-size: 1.2rem; text-align: center;
+  }
+  .video-thumb p { color: rgba(255,255,255,0.6); font-size: 0.82rem; margin-top: 6px; }
+  .video-meta {
+    background: rgba(255,255,255,0.05);
+    padding: 14px 20px;
+    display: flex; gap: 20px; align-items: center;
+  }
+  .video-meta span { color: rgba(255,255,255,0.5); font-size: 0.78rem; }
+  .video-meta strong { color: rgba(255,255,255,0.85); font-size: 0.85rem; }
+  .video-play-popup {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  .video-play-popup.show { display: flex; }
+  .video-popup-inner {
+    background: var(--ink);
+    border-radius: var(--radius);
+    max-width: 700px; width: 90%; padding: 32px;
+    text-align: center; position: relative;
+  }
+  .video-popup-inner h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.3rem; margin-bottom: 12px; }
+  .video-popup-inner p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; }
+  .popup-close {
+    position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+    background: rgba(255,255,255,0.1); border-radius: 50%; border: none;
+    color: white; font-size: 1rem; cursor: pointer;
+  }
+  .video-url-field {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 10px 14px; color: rgba(255,255,255,0.6);
+    font-size: 0.82rem; width: 100%; text-align: left; font-family: monospace;
+    margin-bottom: 12px;
+  }
+  .btn-primary {
+    background: var(--green); color: white;
+    border: none; border-radius: 8px; padding: 10px 22px;
+    font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #3a6449; }
+
+  /* ──── IMAGE GALLERY ──── */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin: 20px 0;
+  }
+  .gallery-item {
+    border-radius: var(--radius-sm); overflow: hidden;
+    aspect-ratio: 1; background: var(--warm-white);
+    box-shadow: var(--shadow);
+    position: relative; cursor: pointer; transition: transform 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .gallery-item:hover { transform: scale(1.03); }
+  .gallery-item .gal-emoji { font-size: 2.8rem; }
+  .gallery-item .gal-label {
+    font-size: 0.75rem; font-weight: 700; color: var(--ink-mid);
+    text-align: center; padding: 0 8px;
+  }
+  .gallery-item .gal-tag {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--green); color: white;
+    font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 8px;
+  }
+  .gal-caption {
+    font-size: 0.82rem; color: var(--ink-light); text-align: center;
+    font-style: italic; margin-top: 4px;
+  }
+
+  /* ──── AUDIO PLACEHOLDER ──── */
+  .audio-card {
+    background: var(--amber-pale);
+    border: 1px solid rgba(232,162,58,0.25);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 18px;
+    margin: 20px 0;
+    box-shadow: var(--shadow);
+  }
+  .audio-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--amber); display: flex; align-items: center;
+    justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+  }
+  .audio-info { flex: 1; }
+  .audio-info h4 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .audio-info p { font-size: 0.8rem; color: var(--ink-light); }
+  .audio-controls { display: flex; gap: 8px; align-items: center; }
+  .audio-btn {
+    background: var(--amber); color: white; border: none; border-radius: 8px;
+    padding: 8px 16px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    font-family: 'Nunito', sans-serif; transition: background 0.2s;
+  }
+  .audio-btn:hover { background: #c8881c; }
+  .audio-playing {
+    display: none; align-items: center; gap: 6px;
+    font-size: 0.8rem; color: var(--amber);
+  }
+  .audio-playing.show { display: flex; }
+  .bar { width: 3px; background: var(--amber); border-radius: 2px; animation: bars 0.6s ease-in-out infinite alternate; }
+  .bar:nth-child(2) { animation-delay: 0.1s; }
+  .bar:nth-child(3) { animation-delay: 0.2s; }
+  @keyframes bars { from{height:6px} to{height:18px} }
+
+  /* ──── QUIZ ──── */
+  .quiz-progress-bar {
+    background: #e8e0d4; border-radius: 4px; height: 6px; margin-bottom: 28px; overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: linear-gradient(to right, var(--green), var(--green-light));
+    border-radius: 4px; transition: width 0.5s ease;
+  }
+  .question-card {
+    background: var(--warm-white); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 32px; margin-bottom: 20px;
+    display: none;
+  }
+  .question-card.active { display: block; animation: fadeIn 0.35s ease; }
+  .q-number { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+  .q-text { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--ink); margin-bottom: 22px; line-height: 1.5; }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-option {
+    background: var(--cream); border: 2px solid #e8e0d4;
+    border-radius: var(--radius-sm); padding: 13px 18px;
+    cursor: pointer; font-size: 0.9rem; color: var(--ink-mid);
+    font-weight: 600; transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .q-option:hover { border-color: var(--green-light); background: var(--green-pale); }
+  .q-option.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+  .q-option.wrong { border-color: #e05a4e; background: #fdf0ee; color: #c0392b; }
+  .q-option.disabled { cursor: default; pointer-events: none; }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: white; border: 2px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0; transition: all 0.2s;
+  }
+  .q-option.correct .opt-letter { background: var(--green); border-color: var(--green); color: white; }
+  .q-option.wrong .opt-letter { background: #e05a4e; border-color: #e05a4e; color: white; }
+  .feedback-msg {
+    margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-sm);
+    font-size: 0.88rem; display: none;
+  }
+  .feedback-msg.show { display: block; }
+  .feedback-msg.correct { background: var(--green-pale); color: var(--green); }
+  .feedback-msg.wrong { background: #fdf0ee; color: #c0392b; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .btn-quiz {
+    background: var(--green); color: white; border: none; border-radius: 8px;
+    padding: 11px 24px; font-family: 'Nunito', sans-serif; font-size: 0.9rem;
+    font-weight: 700; cursor: pointer; transition: background 0.2s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .btn-quiz:hover { background: #3a6449; }
+  .btn-quiz:disabled { background: #bbb; cursor: default; }
+  .quiz-score {
+    text-align: center; padding: 40px 20px;
+    background: var(--warm-white); border-radius: var(--radius);
+    box-shadow: var(--shadow); display: none;
+  }
+  .quiz-score.show { display: block; animation: fadeIn 0.5s ease; }
+  .score-circle {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: conic-gradient(var(--green) calc(var(--pct, 0) * 1%), #e8e0d4 0%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; position: relative;
+  }
+  .score-inner {
+    width: 82px; height: 82px; border-radius: 50%;
+    background: var(--warm-white); display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--green); }
+  .score-den { font-size: 0.7rem; color: var(--ink-light); }
+  .quiz-score h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; }
+  .quiz-score p { color: var(--ink-mid); font-size: 0.9rem; margin-bottom: 20px; }
+
+  /* ──── SUMMARY ──── */
+  .summary-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0;
+  }
+  .summary-card {
+    background: var(--warm-white); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow);
+    border-top: 4px solid var(--green);
+  }
+  .summary-card.terra { border-top-color: var(--terra); }
+  .summary-card.amber { border-top-color: var(--amber); }
+  .summary-card h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; color: var(--green); }
+  .summary-card.terra h4 { color: var(--terra); }
+  .summary-card.amber h4 { color: var(--amber); }
+  .summary-card ul { list-style: none; }
+  .summary-card ul li {
+    font-size: 0.85rem; color: var(--ink-mid); padding: 4px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04); display: flex; gap: 8px;
+  }
+  .summary-card ul li:last-child { border-bottom: none; }
+  .cert-banner {
+    background: linear-gradient(135deg, var(--green) 0%, #2d5a3d 100%);
+    border-radius: var(--radius); padding: 32px; text-align: center; color: white;
+    margin: 24px 0;
+  }
+  .cert-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; }
+  .cert-banner p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 20px; }
+
+  /* ──── BOTTOM NAV ──── */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(253,248,240,0.97); backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(74,124,89,0.15);
+    display: flex; justify-content: center; gap: 12px; padding: 12px 24px;
+  }
+  .btn-nav {
+    border: 2px solid var(--green); border-radius: 8px;
+    padding: 9px 22px; font-family: 'Nunito', sans-serif; font-size: 0.88rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-nav.prev { background: transparent; color: var(--green); }
+  .btn-nav.prev:hover { background: var(--green-pale); }
+  .btn-nav.next { background: var(--green); color: white; }
+  .btn-nav.next:hover { background: #3a6449; }
+  .btn-nav:disabled { opacity: 0.4; cursor: default; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 16px; }
+    .nav-tabs { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-brand"><span>🥗</span> Home Science</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goTo(0)">Intro</button>
+    <button class="nav-tab" onclick="goTo(1)">Food Groups</button>
+    <button class="nav-tab" onclick="goTo(2)">Balanced Plate</button>
+    <button class="nav-tab" onclick="goTo(3)">Media</button>
+    <button class="nav-tab" onclick="goTo(4)">Quiz</button>
+    <button class="nav-tab" onclick="goTo(5)">Summary</button>
+  </div>
+  <div class="nav-progress">
+    <div class="progress-dots" id="progressDots"></div>
+    <span id="progressLabel">1 / 6</span>
+  </div>
+</nav>
+
+<!-- ═══════════════ SECTION 1: INTRODUCTION ═══════════════ -->
+<section class="active" id="sec0">
+  <div class="hero">
+    <div class="hero-emojis">🥦🍎🥕</div>
+    <div class="hero-emojis2">🍳🥛🌾</div>
+    <div class="hero-tag">📚 Home Science · Grade 8</div>
+    <h1>Nutrition &amp; <em>The Balanced Diet</em></h1>
+    <p class="hero-sub">Discover how the food we eat fuels our bodies — from carbohydrates to vitamins, explore the science of healthy eating.</p>
+    <div class="hero-meta">
+      <span>⏱ 45 minutes</span>
+      <span>👥 Individual &amp; Group</span>
+      <span>🎯 5 Learning Outcomes</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="objectives">
+      <h3>🎯 Learning Objectives</h3>
+      <p style="font-size:0.85rem;color:var(--ink-light);margin-bottom:14px;padding-left:8px;">By the end of this lesson, learners will be able to:</p>
+      <ul class="obj-list">
+        <li><div class="obj-icon">1</div> Define the term <strong>nutrition</strong> and explain its importance to the body</li>
+        <li><div class="obj-icon">2</div> Identify and classify the <strong>seven food nutrients</strong> and their dietary sources</li>
+        <li><div class="obj-icon">3</div> Describe the characteristics of a <strong>balanced diet</strong> using the food plate model</li>
+        <li><div class="obj-icon">4</div> Distinguish between <strong>macro- and micro-nutrients</strong> with real food examples</li>
+        <li><div class="obj-icon">5</div> Apply knowledge of nutrition to plan a <strong>healthy daily meal</strong></li>
+      </ul>
+    </div>
+
+    <div style="background:var(--terra-pale);border-radius:var(--radius);padding:24px 28px;border:1px solid rgba(196,92,46,0.15);box-shadow:var(--shadow);">
+      <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--terra);margin-bottom:8px;">📖 Introduction</div>
+      <p style="font-size:0.95rem;color:var(--ink-mid);line-height:1.7;margin-bottom:12px;">
+        <strong>Nutrition</strong> is the process by which living organisms obtain and use food for energy, growth, and the maintenance of body functions. Everything you eat contains nutrients — chemical substances that your body needs to function properly.
+      </p>
+      <p style="font-size:0.95rem;color:var(--ink-mid);line-height:1.7;">
+        A <strong>balanced diet</strong> contains all the essential nutrients in the right amounts and proportions needed for good health. In this lesson, we explore the major food groups, what nutrients they provide, and how to build a balanced meal using the <em>healthy eating plate model</em>.
+      </p>
+    </div>
+
+    <div style="margin-top:24px;background:var(--amber-pale);border-radius:var(--radius);padding:18px 22px;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(232,162,58,0.2);">
+      <span style="font-size:1.6rem;flex-shrink:0;">💡</span>
+      <div>
+        <strong style="font-size:0.88rem;color:var(--ink);">Did You Know?</strong>
+        <p style="font-size:0.85rem;color:var(--ink-mid);margin-top:4px;line-height:1.6;">The human body needs over 40 different nutrients to function properly. No single food provides all of them — that's why variety in your diet is so important!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 2: FOOD GROUPS ═══════════════ -->
+<section id="sec1">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Section 2 of 6 · Nutrients</div>
+      <h2>The Seven Food Nutrients</h2>
+      <p>Click on any nutrient card to expand details, examples, and their role in the body.</p>
+    </div>
+
+    <div class="food-groups-grid">
+      <div class="food-card" onclick="selectFood(this, 'carbs')">
+        <span class="emoji">🌾</span>
+        <h4>Carbohydrates</h4>
+        <p>Primary energy source for all body functions and physical activity.</p>
+        <div class="examples">🍚 Rice · 🍞 Bread · 🥔 Potatoes · 🌽 Maize · 🍠 Sweet potato</div>
+      </div>
+      <div class="food-card" onclick="selectFood(this, 'proteins')">
+        <span class="emoji">🥩</span>
+        <h4>Proteins</h4>
+        <p>Build and repair body tissues, produce enzymes and hormones.</p>
+        <div class="examples">🥩 Meat · 🐟 Fish · 🥚 Eggs · 🥜 Legumes · 🥛 Dairy</div>
+      </div>
+      <div class="food-card" onclick="selectFood(this, 'fats')">
+        <span class="emoji">🥑</span>
+        <h4>Fats &amp; Oils</h4>
+        <p>Concentrated energy, absorb fat-soluble vitamins, protect organs.</p>
+        <div class="examples">🥑 Avocado · 🫒 Olive oil · 🐟 Oily fish · 🥜 Nuts · 🧈 Butter</div>
+      </div>
+      <div class="food-card" onclick="selectFood(this, 'vitamins')">
+        <span class="emoji">🍊</span>
+        <h4>Vitamins</h4>
+        <p>Regulate body processes, support immunity and bone health.</p>
+        <div class="examples">🍊 Vitamin C · 🥕 Vitamin A · ☀️ Vitamin D · 🥬 Folate · 🥩 B12</div>
+      </div>
+      <div class="food-card" onclick="selectFood(this, 'minerals')">
+        <span class="emoji">🦴</span>
+        <h4>Minerals</h4>
+        <p>Form strong bones and teeth, regulate fluids and nerve function.</p>
+        <div class="examples">🥛 Calcium · 🥬 Iron · 🍌 Potassium · 🐟 Iodine · 🌿 Magnesium</div>
+      </div>
+      <div class="food-card" onclick="selectFood(this, 'water')">
+        <span class="emoji">💧</span>
+        <h4>Water</h4>
+        <p>Transports nutrients, regulates temperature, enables chemical reactions.</p>
+        <div class="examples">💧 Drinking water · 🍉 Watermelon · 🥒 Cucumber · 🍓 Fruits</div>
+      </div>
+      <div class="food-card" onclick="selectFood(this, 'fibre')">
+        <span class="emoji">🥦</span>
+        <h4>Dietary Fibre</h4>
+        <p>Aids digestion, prevents constipation, lowers cholesterol levels.</p>
+        <div class="examples">🥦 Vegetables · 🍎 Fruits · 🌾 Whole grains · 🥜 Legumes</div>
+      </div>
+    </div>
+
+    <div class="food-detail-panel" id="foodDetail">
+      <h4 id="detailTitle">Click a card above</h4>
+      <p id="detailBody">Select any nutrient card to read a detailed description of its role in the body, recommended intake, and deficiency effects.</p>
+    </div>
+
+    <div style="margin-top:24px;background:var(--warm-white);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);">
+      <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--green);margin-bottom:10px;">📊 Macro vs Micro Nutrients</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:var(--green-pale);border-radius:10px;padding:16px;">
+          <strong style="font-size:0.88rem;color:var(--green);">Macronutrients</strong>
+          <p style="font-size:0.82rem;color:var(--ink-mid);margin-top:6px;line-height:1.5;">Needed in <em>large amounts</em>.<br>Carbohydrates, Proteins, Fats.<br>Provide energy (measured in calories/kilojoules).</p>
+        </div>
+        <div style="background:var(--amber-pale);border-radius:10px;padding:16px;">
+          <strong style="font-size:0.88rem;color:#b87a00;">Micronutrients</strong>
+          <p style="font-size:0.82rem;color:var(--ink-mid);margin-top:6px;line-height:1.5;">Needed in <em>small amounts</em>.<br>Vitamins, Minerals, Water.<br>Essential for regulation and protection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 3: BALANCED PLATE ═══════════════ -->
+<section id="sec2">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Section 3 of 6 · Visual Diagram</div>
+      <h2>The Balanced Eating Plate</h2>
+      <p>This diagram shows how to portion a healthy meal. Click on each plate segment to learn more about that food group.</p>
+    </div>
+
+    <div class="plate-wrapper">
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" id="plateSVG">
+        <!-- Plate rim -->
+        <circle cx="180" cy="180" r="175" fill="#f0ebe0" />
+        <circle cx="180" cy="180" r="162" fill="#fffcf5" />
+
+        <!-- Segments (pie chart approx) -->
+        <!-- Vegetables ~35% = 126° -->
+        <path id="seg-veg" d="M180,180 L180,18 A162,162 0 0,1 360.7,218.7 Z"
+          fill="#7ab893" opacity="0.85" cursor="pointer" onclick="plateClick('veg')"
+          style="transform-origin:180px 180px;transition:all 0.25s"/>
+        <!-- Grains ~25% = 90° -->
+        <path id="seg-grain" d="M180,180 L360.7,218.7 A162,162 0 0,1 180,342 Z"
+          fill="#e8c97a" opacity="0.85" cursor="pointer" onclick="plateClick('grain')"
+          style="transform-origin:180px 180px;transition:all 0.25s"/>
+        <!-- Protein ~20% = 72° -->
+        <path id="seg-protein" d="M180,180 L180,342 A162,162 0 0,1 18,218.7 Z"
+          fill="#e89a7a" opacity="0.85" cursor="pointer" onclick="plateClick('protein')"
+          style="transform-origin:180px 180px;transition:all 0.25s"/>
+        <!-- Fruit ~15% = 54° -->
+        <path id="seg-fruit" d="M180,180 L18,218.7 A162,162 0 0,1 85,36.5 Z"
+          fill="#f5c46a" opacity="0.85" cursor="pointer" onclick="plateClick('fruit')"
+          style="transform-origin:180px 180px;transition:all 0.25s"/>
+        <!-- Dairy ~5% = 18° -->
+        <path id="seg-dairy" d="M180,180 L85,36.5 A162,162 0 0,1 180,18 Z"
+          fill="#a8d4e8" opacity="0.85" cursor="pointer" onclick="plateClick('dairy')"
+          style="transform-origin:180px 180px;transition:all 0.25s"/>
+
+        <!-- Divider lines -->
+        <line x1="180" y1="180" x2="180" y2="18" stroke="white" stroke-width="2"/>
+        <line x1="180" y1="180" x2="360.7" y2="218.7" stroke="white" stroke-width="2"/>
+        <line x1="180" y1="180" x2="180" y2="342" stroke="white" stroke-width="2"/>
+        <line x1="180" y1="180" x2="18" y2="218.7" stroke="white" stroke-width="2"/>
+        <line x1="180" y1="180" x2="85" y2="36.5" stroke="white" stroke-width="2"/>
+
+        <!-- Labels -->
+        <text x="260" y="120" font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="white" text-anchor="middle">🥦 Vegetables</text>
+        <text x="260" y="133" font-family="Nunito,sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">35%</text>
+        <text x="295" y="265" font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="white" text-anchor="middle">🌾 Grains</text>
+        <text x="295" y="278" font-family="Nunito,sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">25%</text>
+        <text x="75" y="265" font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="white" text-anchor="middle">🥩 Protein</text>
+        <text x="75" y="278" font-family="Nunito,sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">20%</text>
+        <text x="90" y="155" font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="white" text-anchor="middle">🍎 Fruit</text>
+        <text x="90" y="168" font-family="Nunito,sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">15%</text>
+        <text x="165" y="50" font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">🥛 5%</text>
+
+        <!-- Centre circle -->
+        <circle cx="180" cy="180" r="42" fill="white" stroke="#e8e0d4" stroke-width="2"/>
+        <text x="180" y="175" font-family="Playfair Display,serif" font-size="11" font-weight="700" fill="#4a7c59" text-anchor="middle">Healthy</text>
+        <text x="180" y="190" font-family="Playfair Display,serif" font-size="11" font-weight="700" fill="#4a7c59" text-anchor="middle">Plate</text>
+      </svg>
+
+      <div class="plate-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#7ab893"></div>Vegetables 35%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e8c97a"></div>Grains 25%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e89a7a"></div>Protein 20%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f5c46a"></div>Fruit 15%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#a8d4e8"></div>Dairy 5%</div>
+      </div>
+      <p class="plate-tip">💡 Click each segment to learn more about that food group</p>
+
+      <div id="plateInfo" style="margin-top:18px;padding:16px 18px;background:var(--green-pale);border-radius:10px;display:none;animation:fadeIn 0.3s ease">
+        <strong id="plateInfoTitle" style="color:var(--green);font-size:0.95rem;"></strong>
+        <p id="plateInfoBody" style="font-size:0.85rem;color:var(--ink-mid);margin-top:5px;line-height:1.6;"></p>
+      </div>
+    </div>
+
+    <div style="background:var(--terra-pale);border:1px solid rgba(196,92,46,0.15);border-radius:var(--radius);padding:20px 24px;margin-top:8px;">
+      <strong style="font-size:0.88rem;color:var(--terra);">🍽 Principles of a Balanced Diet</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+        <div style="font-size:0.82rem;color:var(--ink-mid);background:white;border-radius:8px;padding:10px 14px;">
+          <strong>Adequacy</strong> — enough nutrients for the body's needs
+        </div>
+        <div style="font-size:0.82rem;color:var(--ink-mid);background:white;border-radius:8px;padding:10px 14px;">
+          <strong>Balance</strong> — correct proportions of each group
+        </div>
+        <div style="font-size:0.82rem;color:var(--ink-mid);background:white;border-radius:8px;padding:10px 14px;">
+          <strong>Variety</strong> — different foods within each group
+        </div>
+        <div style="font-size:0.82rem;color:var(--ink-mid);background:white;border-radius:8px;padding:10px 14px;">
+          <strong>Moderation</strong> — limit unhealthy fats, sugar and salt
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 4: MEDIA ═══════════════ -->
+<section id="sec3">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Section 4 of 6 · Multimedia</div>
+      <h2>Video &amp; Image Resources</h2>
+      <p>Explore visual and video content that reinforces what you have learned about nutrition and balanced diets.</p>
+    </div>
+
+    <!-- Video placeholder -->
+    <div class="video-card">
+      <div class="video-thumb" onclick="showVideoPopup()">
+        <div class="play-btn">▶</div>
+        <h3>Understanding Nutrition &amp; Food Groups</h3>
+        <p>A 5-minute educational overview of the nutrients and balanced diet</p>
+      </div>
+      <div class="video-meta">
+        <span>Duration: <strong>5:12</strong></span>
+        <span>Topic: <strong>Nutrition Basics</strong></span>
+        <span>Level: <strong>Grade 8</strong></span>
+        <span style="margin-left:auto;color:#4a7c59;font-weight:700;cursor:pointer" onclick="showVideoPopup()">▶ Play Video</span>
+      </div>
+    </div>
+
+    <!-- Audio -->
+    <div class="audio-card">
+      <div class="audio-icon">🎙</div>
+      <div class="audio-info">
+        <h4>Lesson Narration — The Seven Nutrients</h4>
+        <p>Audio summary of today's key concepts · 3:24 · Teacher-narrated</p>
+      </div>
+      <div class="audio-controls">
+        <button class="audio-btn" onclick="toggleAudio(this)">▶ Play</button>
+        <div class="audio-playing" id="audioAnim">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <span style="font-size:0.78rem;margin-left:4px;">Playing…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image gallery -->
+    <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--green);margin:24px 0 12px;">📸 Food Image Gallery</div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gal-emoji">🥗</div><div class="gal-label">Mixed Vegetable Salad</div><div class="gal-tag">Veg</div></div>
+      <div class="gallery-item"><div class="gal-emoji">🍱</div><div class="gal-label">Balanced Meal Plate</div><div class="gal-tag">Plate</div></div>
+      <div class="gallery-item"><div class="gal-emoji">🍎</div><div class="gal-label">Fresh Seasonal Fruits</div><div class="gal-tag">Fruit</div></div>
+      <div class="gallery-item"><div class="gal-emoji">🫘</div><div class="gal-label">Legumes &amp; Proteins</div><div class="gal-tag">Protein</div></div>
+      <div class="gallery-item"><div class="gal-emoji">🌾</div><div class="gal-label">Whole Grains &amp; Cereals</div><div class="gal-tag">Carbs</div></div>
+      <div class="gallery-item"><div class="gal-emoji">🥛</div><div class="gal-label">Dairy Products</div><div class="gal-tag">Dairy</div></div>
+    </div>
+    <p class="gal-caption">In a real classroom deployment, these panels display actual food photographs sourced from licensed educational media.</p>
+
+    <div style="background:var(--amber-pale);border-radius:var(--radius);padding:18px 22px;margin-top:16px;border:1px solid rgba(232,162,58,0.2);">
+      <strong style="font-size:0.88rem;color:var(--ink);">🔍 Reflection Activity</strong>
+      <p style="font-size:0.85rem;color:var(--ink-mid);margin-top:6px;line-height:1.6;">
+        After watching the video and viewing the images, write in your notebook: <em>Which food group do you eat the most of? Which do you think you need to eat more of? Plan a balanced lunch using foods you can find at home.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 5: QUIZ ═══════════════ -->
+<section id="sec4">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Section 5 of 6 · Assessment</div>
+      <h2>Knowledge Check Quiz</h2>
+      <p>Test your understanding of nutrition and the balanced diet. Answer all 5 questions and get instant feedback.</p>
+    </div>
+
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question-card active" id="q1">
+      <div class="q-number">Question 1 of 5</div>
+      <div class="q-text">Which nutrient is the <strong>primary source of energy</strong> for the body?</div>
+      <div class="q-options">
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">A</div>Proteins</div>
+        <div class="q-option" onclick="answer(this,'correct')"><div class="opt-letter">B</div>Carbohydrates</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">C</div>Vitamins</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">D</div>Minerals</div>
+      </div>
+      <div class="feedback-msg correct" id="fb1c">✅ Correct! Carbohydrates are the body's preferred and primary energy source, broken down into glucose during digestion.</div>
+      <div class="feedback-msg wrong" id="fb1w">❌ Not quite. Carbohydrates (option B) are the primary energy source. Proteins are mainly for building and repairing tissue.</div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-card" id="q2">
+      <div class="q-number">Question 2 of 5</div>
+      <div class="q-text">A meal consists of rice, beans, spinach and fruit. Which of the following nutrients is <strong>LEAST represented</strong> in this meal?</div>
+      <div class="q-options">
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">A</div>Carbohydrates</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">B</div>Dietary Fibre</div>
+        <div class="q-option" onclick="answer(this,'correct')"><div class="opt-letter">C</div>Fats and Oils</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">D</div>Vitamins</div>
+      </div>
+      <div class="feedback-msg correct" id="fb2c">✅ Excellent! The meal described contains carbohydrates (rice), protein &amp; fibre (beans), vitamins &amp; minerals (spinach/fruit) — but has little fat. Adding avocado or cooking oil would improve balance.</div>
+      <div class="feedback-msg wrong" id="fb2w">❌ Look again. Rice provides carbohydrates, beans provide fibre, and spinach/fruit provide vitamins. The missing nutrient is fats and oils (Option C).</div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question-card" id="q3">
+      <div class="q-number">Question 3 of 5</div>
+      <div class="q-text">According to the Balanced Eating Plate model, which food group should take up the <strong>largest portion</strong> of your plate?</div>
+      <div class="q-options">
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">A</div>Grains and cereals</div>
+        <div class="q-option" onclick="answer(this,'correct')"><div class="opt-letter">B</div>Vegetables</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">C</div>Proteins</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">D</div>Fruits</div>
+      </div>
+      <div class="feedback-msg correct" id="fb3c">✅ That's right! Vegetables should fill about 35% of your plate in the balanced plate model — they are rich in vitamins, minerals, fibre and water.</div>
+      <div class="feedback-msg wrong" id="fb3w">❌ Not correct. Vegetables (Option B) take the largest share at ~35%, followed by grains at ~25%. Remember: fill half your plate with plant foods!</div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-card" id="q4">
+      <div class="q-number">Question 4 of 5</div>
+      <div class="q-text">Which of the following is an example of a <strong>micronutrient</strong>?</div>
+      <div class="q-options">
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">A</div>Carbohydrates</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">B</div>Fats</div>
+        <div class="q-option" onclick="answer(this,'correct')"><div class="opt-letter">C</div>Vitamin C</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">D</div>Proteins</div>
+      </div>
+      <div class="feedback-msg correct" id="fb4c">✅ Correct! Vitamins and minerals are micronutrients — needed in small amounts. Vitamin C (found in citrus fruits) helps boost immunity and aids iron absorption.</div>
+      <div class="feedback-msg wrong" id="fb4w">❌ Carbohydrates, fats, and proteins are macronutrients (needed in large amounts). Vitamins like Vitamin C (Option C) are micronutrients.</div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-card" id="q5">
+      <div class="q-number">Question 5 of 5</div>
+      <div class="q-text">Which nutrient is described as "the nutrient of life" and makes up approximately 60% of the human body?</div>
+      <div class="q-options">
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">A</div>Dietary Fibre</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">B</div>Carbohydrates</div>
+        <div class="q-option" onclick="answer(this,'wrong')"><div class="opt-letter">C</div>Minerals</div>
+        <div class="q-option" onclick="answer(this,'correct')"><div class="opt-letter">D</div>Water</div>
+      </div>
+      <div class="feedback-msg correct" id="fb5c">✅ Well done! Water makes up about 60% of the adult body. It transports nutrients, regulates body temperature, and is essential for virtually all bodily functions.</div>
+      <div class="feedback-msg wrong" id="fb5w">❌ The answer is Water (Option D). It's often called "the nutrient of life" — the human body cannot survive more than a few days without it.</div>
+    </div>
+
+    <!-- Score card -->
+    <div class="quiz-score" id="quizScore">
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-inner">
+          <div class="score-num" id="scoreNum">0</div>
+          <div class="score-den">out of 5</div>
+        </div>
+      </div>
+      <h3 id="scoreTitle">Well done!</h3>
+      <p id="scoreMsg">Keep revising and you'll master nutrition in no time.</p>
+      <button class="btn-quiz" onclick="restartQuiz()">🔁 Retry Quiz</button>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-quiz" id="quizPrev" onclick="prevQ()" disabled>← Previous</button>
+      <span id="quizQLabel" style="font-size:0.82rem;color:var(--ink-light);font-weight:600;">Q 1 / 5</span>
+      <button class="btn-quiz" id="quizNext" onclick="nextQ()">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 6: SUMMARY ═══════════════ -->
+<section id="sec5">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Section 6 of 6 · Lesson Summary</div>
+      <h2>Lesson Recap &amp; Key Takeaways</h2>
+      <p>You've completed the lesson on Nutrition and Balanced Diet. Here's a summary of what you've learned today.</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>🌾 Macronutrients</h4>
+        <ul>
+          <li><span>🌾</span> Carbohydrates — primary energy</li>
+          <li><span>🥩</span> Proteins — build &amp; repair tissues</li>
+          <li><span>🥑</span> Fats — concentrated energy, vitamins</li>
+        </ul>
+      </div>
+      <div class="summary-card terra">
+        <h4>🍊 Micronutrients</h4>
+        <ul>
+          <li><span>🍊</span> Vitamins — regulate body functions</li>
+          <li><span>🦴</span> Minerals — bones, nerves, fluid balance</li>
+          <li><span>💧</span> Water — transport &amp; regulation</li>
+          <li><span>🥦</span> Fibre — digestion &amp; gut health</li>
+        </ul>
+      </div>
+      <div class="summary-card amber">
+        <h4>🍽 Balanced Diet Principles</h4>
+        <ul>
+          <li><span>✅</span> Adequacy of all nutrients</li>
+          <li><span>⚖️</span> Balance between food groups</li>
+          <li><span>🌈</span> Variety within each group</li>
+          <li><span>🎚</span> Moderation of unhealthy foods</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h4>📐 The Plate Model</h4>
+        <ul>
+          <li><span>🥦</span> Vegetables — 35%</li>
+          <li><span>🌾</span> Grains — 25%</li>
+          <li><span>🥩</span> Protein — 20%</li>
+          <li><span>🍎</span> Fruit — 15% · Dairy — 5%</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cert-banner">
+      <div style="font-size:2.5rem;margin-bottom:8px;">🎓</div>
+      <h3>Lesson Complete!</h3>
+      <p>You have successfully worked through all sections of the Nutrition &amp; Balanced Diet interactive lesson. Share your balanced meal plan with your class!</p>
+      <button class="btn-primary" style="background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);color:white;padding:11px 28px;font-size:0.9rem;" onclick="goTo(0)">🏠 Return to Start</button>
+    </div>
+
+    <div style="background:var(--warm-white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);">
+      <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--green);margin-bottom:12px;">📝 Extension Activity</div>
+      <p style="font-size:0.9rem;color:var(--ink-mid);line-height:1.7;margin-bottom:12px;">Using what you have learnt today, plan a <strong>full day's balanced meal plan</strong> for a teenage student. Include breakfast, lunch, supper, and two snacks. For each meal, identify the main nutrients provided and explain why the meal is balanced.</p>
+      <div style="background:var(--green-pale);border-radius:8px;padding:14px;font-size:0.82rem;color:var(--ink-mid);line-height:1.6;">
+        <strong style="color:var(--green);">Tip:</strong> Consider local Kenyan foods in your meal plan — <em>ugali, sukuma wiki, beans, sweet potatoes, milk, fruits</em>. These are affordable, nutritious and reflect our food culture! 🇰🇪
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO POPUP -->
+<div class="video-play-popup" id="videoPopup">
+  <div class="video-popup-inner">
+    <button class="popup-close" onclick="hideVideoPopup()">✕</button>
+    <div style="font-size:3rem;margin-bottom:12px;">🎬</div>
+    <h3>Understanding Nutrition &amp; Food Groups</h3>
+    <p>In a full deployment, this panel would embed a YouTube or local video file. To add your video, paste the URL below and update the embed code in the HTML source.</p>
+    <div class="video-url-field">[ Paste video URL here — e.g. https://www.youtube.com/embed/VIDEO_ID ]</div>
+    <button class="btn-primary" onclick="hideVideoPopup()">Close Preview</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom-nav">
+  <button class="btn-nav prev" id="btnPrev" onclick="navPrev()" disabled>← Previous</button>
+  <button class="btn-nav next" id="btnNext" onclick="navNext()">Next Section →</button>
+</div>
+
+<script>
+  const SECTIONS = 6;
+  let current = 0;
+  let quizCurrent = 0;
+  let quizAnswered = [false,false,false,false,false];
+  let quizScores = [false,false,false,false,false];
+
+  // ── FOOD DATA ──
+  const foodData = {
+    carbs:    { title:'Carbohydrates', body:'Carbohydrates are the body\'s main energy source. They are broken down into glucose which powers every cell. Include complex carbs (whole grains, legumes) for sustained energy and fibre. Simple carbs (sugar, white bread) should be limited. Recommended: 45–65% of daily calories. Deficiency causes fatigue, weakness, and poor concentration.' },
+    proteins: { title:'Proteins', body:'Proteins are made of amino acids — the building blocks of life. They build muscles, repair tissue, produce hormones (like insulin), and make enzymes. Animal proteins (meat, eggs, dairy) are "complete" proteins. Plant proteins can be combined (rice + beans) to provide all essential amino acids. Deficiency causes kwashiorkor in children.' },
+    fats:     { title:'Fats & Oils', body:'Dietary fats provide 9 calories per gram — more than twice protein or carbs. They are essential for absorbing fat-soluble vitamins (A, D, E, K), protecting organs, and producing hormones. Focus on unsaturated fats (avocado, nuts, olive oil). Limit saturated and trans fats. Deficiency causes poor vitamin absorption and hormonal imbalances.' },
+    vitamins: { title:'Vitamins', body:'Vitamins are organic compounds needed in small amounts for normal body function. Fat-soluble vitamins (A, D, E, K) are stored in body fat. Water-soluble vitamins (C, B-complex) must be consumed regularly. Vitamin A supports vision; Vitamin C is an antioxidant; Vitamin D helps calcium absorption; B vitamins support energy metabolism.' },
+    minerals: { title:'Minerals', body:'Minerals are inorganic elements that regulate many body processes. Calcium and phosphorus build bones and teeth. Iron carries oxygen in haemoglobin. Iodine is needed for thyroid hormones. Sodium and potassium regulate fluid balance and nerve transmission. Most minerals are found across a varied diet of whole foods and dairy.' },
+    water:    { title:'Water', body:'Water makes up approximately 60% of the adult body. It acts as a solvent for biochemical reactions, transports nutrients and waste products, regulates body temperature through sweating, and lubricates joints. Recommended intake: 8 glasses (2 litres) per day for adults, more in hot climates or physical activity. Dehydration affects concentration and organ function.' },
+    fibre:    { title:'Dietary Fibre', body:'Dietary fibre is a plant-based carbohydrate that the body cannot fully digest. Soluble fibre (oats, beans) dissolves in water and lowers cholesterol. Insoluble fibre (wheat bran, vegetables) adds bulk and speeds digestion. Fibre feeds beneficial gut bacteria, reduces colorectal cancer risk, and helps maintain healthy blood sugar levels. Aim for 25–38g daily.' },
+  };
+
+  function selectFood(el, key) {
+    document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const panel = document.getElementById('foodDetail');
+    document.getElementById('detailTitle').textContent = foodData[key].title;
+    document.getElementById('detailBody').textContent = foodData[key].body;
+    panel.classList.add('visible');
+  }
+
+  // ── PLATE ──
+  const plateInfo = {
+    veg:     { title:'🥦 Vegetables (35%)', body:'Vegetables should fill the largest portion of your plate. They provide vitamins A, C, K, folate, potassium, fibre and antioxidants. Eat a rainbow of colours — dark green (spinach, kale), red (tomatoes, beetroot), orange (carrots, pumpkin).' },
+    grain:   { title:'🌾 Grains & Cereals (25%)', body:'Choose whole grains like brown rice, whole wheat ugali, millet and sorghum. They provide complex carbohydrates for energy, plus B-vitamins, iron and dietary fibre. Whole grains digest more slowly, keeping you full longer.' },
+    protein: { title:'🥩 Proteins (20%)', body:'Include a variety of proteins: lean meat, fish, eggs, legumes (beans, lentils, peas), and nuts. Proteins build and repair muscle and tissue. Legumes also provide fibre and are a more affordable protein source in Kenya.' },
+    fruit:   { title:'🍎 Fruits (15%)', body:'Fresh, whole fruits provide natural sugars for energy plus vitamins (especially C), minerals, fibre and antioxidants. Enjoy seasonal local fruits: mangoes, bananas, pawpaw, passion fruit, guava. Limit fruit juices as they lack fibre.' },
+    dairy:   { title:'🥛 Dairy (5%)', body:'Dairy foods — milk, yoghurt and cheese — are excellent sources of calcium, phosphorus, protein and vitamin D. They are essential for building strong bones and teeth. For those who are lactose intolerant, fortified soy milk is a good alternative.' },
+  };
+
+  function plateClick(seg) {
+    document.querySelectorAll('[id^="seg-"]').forEach(s => s.style.opacity = '0.85');
+    document.getElementById('seg-'+seg).style.opacity = '1';
+    const info = document.getElementById('plateInfo');
+    document.getElementById('plateInfoTitle').textContent = plateInfo[seg].title;
+    document.getElementById('plateInfoBody').textContent = plateInfo[seg].body;
+    info.style.display = 'block';
+  }
+
+  // ── NAVIGATION ──
+  function goTo(idx) {
+    document.querySelectorAll('section').forEach((s,i) => s.classList.toggle('active', i===idx));
+    document.querySelectorAll('.nav-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+    document.getElementById('btnPrev').disabled = idx === 0;
+    document.getElementById('btnNext').disabled = idx === SECTIONS-1;
+    document.getElementById('progressLabel').textContent = (idx+1)+' / '+SECTIONS;
+    updateDots(idx);
+    current = idx;
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function navPrev() { if(current>0) goTo(current-1); }
+  function navNext() { if(current<SECTIONS-1) goTo(current+1); }
+
+  function updateDots(active) {
+    const container = document.getElementById('progressDots');
+    container.innerHTML = '';
+    for(let i=0; i<SECTIONS; i++) {
+      const d = document.createElement('div');
+      d.className = 'progress-dot' + (i<active?' done':(i===active?' active':''));
+      container.appendChild(d);
+    }
+  }
+
+  // ── QUIZ ──
+  function answer(el, type) {
+    const card = el.closest('.question-card');
+    const qIdx = parseInt(card.id.replace('q','')) - 1;
+    if(quizAnswered[qIdx]) return;
+    quizAnswered[qIdx] = true;
+    quizScores[qIdx] = type === 'correct';
+
+    card.querySelectorAll('.q-option').forEach(o => o.classList.add('disabled'));
+    el.classList.add(type);
+
+    const fbC = card.querySelector('.feedback-msg.correct');
+    const fbW = card.querySelector('.feedback-msg.wrong');
+    if(type === 'correct') { fbC.classList.add('show'); }
+    else { fbW.classList.add('show'); }
+
+    updateQuizProgress();
+  }
+
+  function updateQuizProgress() {
+    const done = quizAnswered.filter(Boolean).length;
+    document.getElementById('quizProgressFill').style.width = (done/5*100)+'%';
+  }
+
+  function nextQ() {
+    if(quizCurrent < 4) {
+      document.getElementById('q'+(quizCurrent+1)).classList.remove('active');
+      quizCurrent++;
+      document.getElementById('q'+(quizCurrent+1)).classList.add('active');
+      document.getElementById('quizQLabel').textContent = 'Q '+(quizCurrent+1)+' / 5';
+      document.getElementById('quizPrev').disabled = false;
+      document.getElementById('quizNext').textContent = quizCurrent===4 ? 'Finish ✓' : 'Next →';
+    } else {
+      showScore();
+    }
+  }
+
+  function prevQ() {
+    if(quizCurrent > 0) {
+      document.getElementById('q'+(quizCurrent+1)).classList.remove('active');
+      quizCurrent--;
+      document.getElementById('q'+(quizCurrent+1)).classList.add('active');
+      document.getElementById('quizQLabel').textContent = 'Q '+(quizCurrent+1)+' / 5';
+      document.getElementById('quizPrev').disabled = quizCurrent === 0;
+      document.getElementById('quizNext').textContent = 'Next →';
+    }
+  }
+
+  function showScore() {
+    document.querySelectorAll('.question-card').forEach(c => c.style.display='none');
+    document.querySelector('.quiz-nav').style.display='none';
+    const score = quizScores.filter(Boolean).length;
+    const pct = score/5*100;
+    const scoreCard = document.getElementById('quizScore');
+    document.getElementById('scoreNum').textContent = score;
+    document.getElementById('scoreCircle').style.setProperty('--pct', pct);
+    if(score===5) { document.getElementById('scoreTitle').textContent='Perfect Score! 🌟'; document.getElementById('scoreMsg').textContent='Outstanding! You have an excellent understanding of nutrition and balanced diets.'; }
+    else if(score>=3) { document.getElementById('scoreTitle').textContent='Good Work! 👍'; document.getElementById('scoreMsg').textContent='Well done! Review the sections where you made mistakes and try again.'; }
+    else { document.getElementById('scoreTitle').textContent='Keep Practising! 💪'; document.getElementById('scoreMsg').textContent='Revise the food groups and balanced plate sections, then try the quiz again.'; }
+    scoreCard.classList.add('show');
+  }
+
+  function restartQuiz() {
+    quizCurrent = 0; quizAnswered = [false,false,false,false,false]; quizScores = [false,false,false,false,false];
+    document.querySelectorAll('.question-card').forEach((c,i) => { c.style.display=''; c.classList.toggle('active', i===0); });
+    document.querySelector('.quiz-nav').style.display='';
+    document.getElementById('quizScore').classList.remove('show');
+    document.getElementById('quizProgressFill').style.width='0%';
+    document.getElementById('quizPrev').disabled=true;
+    document.getElementById('quizNext').textContent='Next →';
+    document.getElementById('quizQLabel').textContent='Q 1 / 5';
+    document.querySelectorAll('.q-option').forEach(o => { o.className='q-option'; });
+    document.querySelectorAll('.feedback-msg').forEach(f => f.classList.remove('show'));
+  }
+
+  // ── AUDIO ──
+  let audioPlaying = false;
+  function toggleAudio(btn) {
+    audioPlaying = !audioPlaying;
+    btn.textContent = audioPlaying ? '⏸ Pause' : '▶ Play';
+    document.getElementById('audioAnim').classList.toggle('show', audioPlaying);
+  }
+
+  // ── VIDEO ──
+  function showVideoPopup() { document.getElementById('videoPopup').classList.add('show'); }
+  function hideVideoPopup() { document.getElementById('videoPopup').classList.remove('show'); }
+
+  // Init
+  updateDots(0);
+</script>
+</body>
+</html>
